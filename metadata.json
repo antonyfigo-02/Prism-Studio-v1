@@ -1,0 +1,6 @@
+{
+  "name": "OmniStudio OS",
+  "description": "All-in-one desktop-grade obsidian studio for editing PDFs, DOCX documents, PPTX slide decks, images, audio waveforms, and video timelines with cross-format Gemini workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

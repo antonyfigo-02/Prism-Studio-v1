@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "A saved OmniStudio OS cloud project snapshot storing compact structured workspace state for docs, slides, node graphs, spatial desks, or synth patches.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the project owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Human-readable project name."
+        },
+        "studio": {
+          "type": "string",
+          "enum": ["docs", "slides", "pdf", "audio", "video", "converter", "transmuter", "nodeflow", "spatial", "synth"],
+          "description": "Primary OmniStudio workspace saved in this snapshot."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Short metadata line summarizing project contents."
+        },
+        "driveFileId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional linked Google Drive file ID if synced to Drive."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Compact structured project state map (no raw binary blobs)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-enforced creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-enforced last updated timestamp."
+        }
+      },
+      "required": ["ownerId", "name", "studio", "summary", "payload", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/StudioProject"
+      },
+      "description": "Private cloud project snapshots scoped strictly to each authenticated owner."
+    }
+  }
+}
